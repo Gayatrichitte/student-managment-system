@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <h1 class="title">🎓 Student Management System</h1>
+
+    <h3 id="welcome">Welcome, Admin!</h3>
+
+    <p class="subtitle">
+        Manage student records quickly and easily.
+    </p>
+
+    <div class="dashboard-grid">
+
+        <button onclick="window.location.href='/add'">
+            ➕ Add Student
+        </button>
+
+        <button onclick="window.location.href='/view'">
+            📋 View Students
+        </button>
+
+        <button onclick="window.location.href='/search'">
+            🔍 Search Student
+        </button>
+
+        <button onclick="window.location.href='/update'">
+            ✏️ Update Student
+        </button>
+
+        <button onclick="window.location.href='/delete'">
+            🗑 Delete Student
+        </button>
+
+        <button onclick="logout()">
+            🚪 Logout
+        </button>
+
+    </div>
+
+    <div class="footer">
+
+        <p id="date"></p>
+
+        <p id="time"></p>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

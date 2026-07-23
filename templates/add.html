@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="title">Student Management System</h1>
+
+    <h2>Add Student</h2>
+
+    <form action="/save" method="POST">
+
+        <input type="text"
+               name="name"
+               placeholder="Enter Student Name"
+               required>
+
+        <input type="text"
+               name="standard"
+               placeholder="Enter Standard"
+               required>
+
+        <input type="text"
+               name="division"
+               placeholder="Enter Division"
+               required>
+
+        <input type="text"
+       name="roll"
+       placeholder="Enter Roll Number"
+       required>
+
+        <input type="text"
+       name="marks"
+       placeholder="Enter Marks"
+       required>
+
+        <button type="submit">
+            Save Student
+        </button>
+
+        <button type="reset">
+            Clear
+        </button>
+
+        <button type="button"
+                onclick="window.location.href='/dashboard'">
+
+            Back to Dashboard
+        </button>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

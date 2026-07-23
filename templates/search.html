@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Search Student</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title">Student Management System</h1>
+    <h2>Search Student</h2>
+
+    <form action="/search" method="POST">
+
+    <input type="text"
+       name="roll"
+       placeholder="Enter Roll Number"
+       required>>
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+    <br>
+
+    {% if student %}
+
+    <h3>Student Found</h3>
+
+    <table border="1">
+
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Standard</th>
+            <th>Division</th>
+            <th>Marks</th>
+        </tr>
+
+        <tr>
+
+            <td>{{ student[3] }}</td>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[4] }}</td>
+
+        </tr>
+
+    </table>
+
+    {% elif searched %}
+    <h3>Student Not Found!</h3>
+    {% endif %}
+
+    <br>
+
+    <button onclick="window.location.href='/dashboard'">
+        Back to Dashboard
+    </button>
+</div>
+</body>
+</html>

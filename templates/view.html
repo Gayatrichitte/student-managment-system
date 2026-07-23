@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>View Students</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+<div class="container">
+<h1 class="title">Student Management System</h1>
+<h2>Student Records</h2>
+<table border="1">
+<tr>
+<th>Roll No</th>
+<th>Name</th>
+<th>Standard</th>
+<th>Division</th>
+<th>Marks</th>
+
+</tr>
+{% for student in students %}
+<tr>
+
+<td>{{ student[3] }}</td>
+<td>{{ student[0] }}</td>
+<td>{{ student[1] }}</td>
+<td>{{ student[2] }}</td>
+<td>{{ student[4] }}</td>
+</tr>
+{% endfor %}
+</table>
+<br>
+<button onclick="window.location.href='/dashboard'">
+
+Back to Dashboard
+</button>
+</div>
+</body>
+</html>

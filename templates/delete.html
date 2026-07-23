@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Delete Student</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="title">Student Management System</h1>
+
+    <h2>Delete Student</h2>
+
+    <form action="/delete" method="POST">
+
+        <input type="text"
+             name="roll"
+             placeholder="Enter Roll Number"
+             required>
+        <button type="submit">
+            Delete Student
+        </button>
+
+    </form>
+    
+
+    <br>
+
+    <button onclick="window.location.href='/dashboard'">
+
+        Back to Dashboard
+
+    </button>
+
+</div>
+
+</body>
+
+</html>
