@@ -1,1 +1,3 @@
-
+Gayatri,sy,A,1,90
+Rohan,fy,B,3,80
+Rohini,sy,A,2,85

@@ -2,17 +2,20 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
+
 @app.route("/")
 def login():
     return render_template("index.html")
 
+
 @app.route("/dashboard")
 def dashboard():
     return render_template("dashboard.html")
+
+
 @app.route("/add")
 def add():
     return render_template("add.html")
-
 
 @app.route("/save", methods=["POST"])
 def save():
@@ -41,6 +44,7 @@ def save():
 
     <a href="/dashboard">Back to Dashboard</a>
     """
+
 @app.route("/view")
 def view():
 
@@ -52,10 +56,11 @@ def view():
 
             student = line.strip().split(",")
 
-            students.append(student)
+            if len(student) == 5:
+                students.append(student)
 
-    return render_template("view.html",
-                           students=students)
+    return render_template("view.html", students=students)
+
 @app.route("/search", methods=["GET", "POST"])
 def search():
 
@@ -69,8 +74,7 @@ def search():
 
                 student = line.strip().split(",")
 
-                if student[3] == roll:
-
+                if len(student) == 5 and student[3] == roll:
                     return render_template(
                         "search.html",
                         student=student,
@@ -107,25 +111,28 @@ def update():
 
                 student = line.strip().split(",")
 
-                if student[3] == roll:
+                if len(student) == 5:
 
-                    student = [name, standard, division, roll, marks]
+                    if student[3] == roll:
+                        student = [name, standard, division, roll, marks]
 
-                students.append(student)
+                    students.append(student)
 
         with open("data/students.txt", "w") as file:
 
             for student in students:
-
                 file.write(",".join(student) + "\n")
 
         return """
         <h2>Student Updated Successfully!</h2>
 
+        <br>
+
         <a href="/dashboard">Back to Dashboard</a>
         """
 
     return render_template("update.html")
+
 @app.route("/delete", methods=["GET", "POST"])
 def delete():
 
@@ -141,14 +148,14 @@ def delete():
 
                 student = line.strip().split(",")
 
-                if student[3] != roll:
+                if len(student) == 5:
 
-                    students.append(student)
+                    if student[3] != roll:
+                        students.append(student)
 
         with open("data/students.txt", "w") as file:
 
             for student in students:
-
                 file.write(",".join(student) + "\n")
 
         return """
@@ -160,5 +167,7 @@ def delete():
         """
 
     return render_template("delete.html")
+
+
 if __name__ == "__main__":
     app.run(debug=True)
