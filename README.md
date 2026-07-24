@@ -1,4 +1,9 @@
 # student-managment-system
+## 📸 Project Preview
+
+<p align="center">
+  <img src="images/project-dashboard.png" alt="Student Management System Preview" width="100%">
+</p>
 <div align="center">
 
 # 🎓 Student Management System
@@ -145,43 +150,30 @@ http://127.0.0.1:5000
 
 ## 🔐 Login Page
 
-> *(Add Screenshot Here)*
-
 ---
 
 ## 🏠 Dashboard
-
-> *(Add Screenshot Here)*
 
 ---
 
 ## ➕ Add Student
 
-> *(Add Screenshot Here)*
 
 ---
 
 ## 📋 View Students
 
-> *(Add Screenshot Here)*
-
 ---
 
 ## 🔍 Search Student
-
-> *(Add Screenshot Here)*
 
 ---
 
 ## ✏️ Update Student
 
-> *(Add Screenshot Here)*
-
 ---
 
 ## 🗑 Delete Student
-
-> *(Add Screenshot Here)*
 
 ---
 
